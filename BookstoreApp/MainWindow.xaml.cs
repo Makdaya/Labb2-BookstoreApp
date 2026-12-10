@@ -46,5 +46,26 @@ namespace BookstoreApp
             var window = new AddBookWindow();
             window.ShowDialog();
         }
+
+        private void EditBookButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (BooksDataGrid.SelectedItem == null)
+            {
+                MessageBox.Show("Välj en bok att redigera.");
+                return;
+            }
+
+            string isbn = BooksDataGrid.SelectedValue.ToString();
+
+            var window = new Editbookwindow(isbn);
+            window.ShowDialog();
+        }
+
+        private void OpenAuthorsButton_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new AuthorsWindow();
+            window.ShowDialog();
+        }
     }
+
 }

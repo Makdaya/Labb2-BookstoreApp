@@ -8,63 +8,78 @@
         Title="Lägg till bok" Height="600" Width="500">
     
     <Grid Margin="20">
-        <StackPanel>
-            <TextBlock Text="Registrera en ny bok"
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+            <StackPanel>
+                <TextBlock Text="Registrera en ny bok"
                    FontSize="24"
                    FontWeight="Bold"
                    Margin="0,0,0,20"/>
 
-            <TextBlock Text="ISBN"/>
-            <TextBox x:Name="IsbnTextBox" Margin="0,5,0,10"/>
+                <TextBlock Text="ISBN"/>
+                <TextBox x:Name="IsbnTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Titel"/>
-            <TextBox x:Name="TitleTextBox" Margin="0,5,0,10"/>
+                <TextBlock Text="Titel"/>
+                <TextBox x:Name="TitleTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Språk"/>
-            <TextBox x:Name="LanguageTextBox" Margin="0,5,0,10"/>
+                <TextBlock Text="Språk"/>
+                <TextBox x:Name="LanguageTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Pris"/>
-            <TextBox x:Name="PriceTextBox" Margin="0,5,0,10"/>
+                <TextBlock Text="Pris"/>
+                <TextBox x:Name="PriceTextBox" Margin="0,5,0,10"/>
 
-            <TextBlock Text="Utgivningsdatum"/>
-            <DatePicker x:Name="PublicationDatePicker"
+                <TextBlock Text="Utgivningsdatum"/>
+                <DatePicker x:Name="PublicationDatePicker"
                             Margin="0,5,0,10"/>
 
-            <TextBlock Text="Kategori"/>
-            <ComboBox x:Name="CategoryComboBox"
+                <TextBlock Text="Kategori"/>
+                <ComboBox x:Name="CategoryComboBox"
                       Margin="0,5,0,10"
                       DisplayMemberPath="Namn"/>
 
-            <TextBlock Text="Förlag"/>
-            <ComboBox x:Name="PublisherComboBox"
+                <TextBlock Text="Förlag"/>
+                <ComboBox x:Name="PublisherComboBox"
                       Margin="0,5,0,10"
                       DisplayMemberPath="Namn"/>
 
-            <TextBlock Text="Välj författare"
+                <TextBlock Text="Välj författare"
                        FontWeight="Bold"
                        Margin="0,10,0,5"/>
-            <ScrollViewer Height="120"
+                <ScrollViewer Height="120"
                           VerticalScrollBarVisibility="Auto">
 
-                <ItemsControl x:Name="AuthorsItemsControl">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <CheckBox Margin="0,3">
-                                <CheckBox.Content>
-                                    <TextBlock>
+                    <ItemsControl x:Name="AuthorsItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Margin="0,3"
+                                      Checked="AuthorCheckBox_Checked"
+                                      Unchecked="AuthorCheckBox_Unchecked">
+                                    <CheckBox.Content>
+
+                                        <TextBlock>
                                   <Run Text="{Binding Förnamn}"/>
                                   <Run Text=" "/>
                                   <Run Text="{Binding Efternamn}"/>
-                                    </TextBlock>
-                                </CheckBox.Content>
-                            </CheckBox>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                                        </TextBlock>
 
-            </ScrollViewer>
+                                    </CheckBox.Content>
+                                    <CheckBox.Tag>
+                                        <Binding Path="Id"/>
+                                    </CheckBox.Tag>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
 
-        </StackPanel>
+                <Button Content="Spara boken"
+                    Width="120"
+                    Height="35"
+                    Margin="0,15,0,0"
+                    HorizontalAlignment="Right"
+                    Click="SaveBookButton_Click"/>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
     
 </Window>

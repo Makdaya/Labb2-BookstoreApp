@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BookstoreApp.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace BookstoreApp
 {
@@ -19,6 +20,7 @@ namespace BookstoreApp
     /// </summary>
     public partial class AddBookWindow : Window
     {
+        private readonly HashSet<int> _selectedAuthorIds = new HashSet<int>();
         public AddBookWindow()
         {
             InitializeComponent();
@@ -45,5 +47,87 @@ namespace BookstoreApp
             await LoadOptionsAsync();
 
         }
+
+
+        private void AuthorCheckBox_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox && checkBox.Tag is int authorId)
+            {
+                _selectedAuthorIds.Add(authorId);
+            }
+        }
+
+        private void AuthorCheckBox_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (sender is CheckBox checkBox && checkBox.Tag is int authorId)
+            {
+                _selectedAuthorIds.Remove(authorId);
+            }
+        }
+
+
+        private async void SaveBookButton_Click(object sender, RoutedEventArgs e)
+        {
+            string isbn = IsbnTextBox.Text;
+            string titel = TitleTextBox.Text;
+            string språk = LanguageTextBox.Text;
+            string prisText = PriceTextBox.Text;
+
+
+            if (!decimal.TryParse(prisText, out decimal pris))
+            {
+                MessageBox.Show("Ange ett giltigt pris.");
+                return;
+            }
+
+            if (PublicationDatePicker.SelectedDate == null)
+            {
+                MessageBox.Show("Välj ett utgivningsdatum");
+                return;
+            }
+
+            DateOnly utgivningsdatum = DateOnly.FromDateTime(
+                PublicationDatePicker.SelectedDate.Value);
+
+            var valdKategori = CategoryComboBox.SelectedItem as Kategorier;
+            var valtFörlag = PublisherComboBox.SelectedItem as Förlag;
+
+            if (valdKategori == null || valtFörlag == null)
+            {
+                MessageBox.Show("Välj en kategori och ett förlag.");
+                return;
+            }
+
+            using var context = new BokhandelContext();
+
+            var nyBok = new Böcker
+            {
+                Isbn13 = isbn,
+                Titel = titel,
+                Språk = språk,
+                Pris = pris,
+                Utgivningsdatum = utgivningsdatum,
+                KategoriId = valdKategori.Id,
+                FörlagId = valtFörlag.Id
+            };
+
+            var valdaFörfattare = await context.Författares
+                .Where(f => _selectedAuthorIds.Contains(f.Id))
+                .ToListAsync();
+
+                nyBok.Författares = valdaFörfattare;
+
+                context.Böckers.Add(nyBok);
+
+                await context.SaveChangesAsync();
+
+                MessageBox.Show("Boken har sparats!");
+
+
+
+
+
+        }
+
     }
 }

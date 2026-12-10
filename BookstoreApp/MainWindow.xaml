@@ -21,9 +21,12 @@
 
      
         <DataGrid Grid.Row="1"
-              x:Name="BooksDataGrid"
-              AutoGenerateColumns="True"
-              IsReadOnly="True"/>
+                  x:Name="BooksDataGrid"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  SelectedValuePath="Isbn13"/>
 
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
@@ -40,6 +43,18 @@
                     Height="35"
                     Margin="10,0,0,0"
                     Click="AddBookButton_Click"/>
+
+            <Button Content="Redigera bok"
+                    Width="120"
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Click="EditBookButton_Click"/>
+
+            <Button Content="Hantera författare"
+                    Width="150"
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Click="OpenAuthorsButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>
