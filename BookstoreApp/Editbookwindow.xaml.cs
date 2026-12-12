@@ -46,8 +46,9 @@ namespace BookstoreApp
                 TitleTextBox.Text = bok.Titel;
                 LanguageTextBox.Text = bok.Språk;
                 PriceTextBox.Text = bok.Pris.ToString();
+                PagesTextBox.Text = bok.AntalSidor?.ToString() ?? "";
 
-                PublicationDatePicker.SelectedDate =
+            PublicationDatePicker.SelectedDate =
                     bok.Utgivningsdatum.ToDateTime(TimeOnly.MinValue);
 
                 var kategorier = await context.Kategoriers.ToListAsync();
@@ -69,6 +70,14 @@ namespace BookstoreApp
             string titel = TitleTextBox.Text;
             string språk = LanguageTextBox.Text;
             string prisText = PriceTextBox.Text;
+            string antalSidorText = PagesTextBox.Text;
+
+
+            if (!int.TryParse(antalSidorText, out int antalSidor) || antalSidor <= 0)
+            {
+                MessageBox.Show("Ange ett giltigt antal sidor.");
+                return;
+            }
 
             if (!decimal.TryParse(prisText, out decimal pris))
             {
@@ -90,6 +99,7 @@ namespace BookstoreApp
             bok.Titel = titel;
             bok.Språk = språk;
             bok.Pris = pris;
+            bok.AntalSidor = antalSidor;
 
             if (PublicationDatePicker.SelectedDate == null)
             {

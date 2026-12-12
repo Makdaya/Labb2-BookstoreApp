@@ -12,6 +12,7 @@ public partial class Böcker
     public string Språk { get; set; } = null!;
 
     public decimal Pris { get; set; }
+    public int? AntalSidor { get; set; }
 
     public DateOnly Utgivningsdatum { get; set; }
 

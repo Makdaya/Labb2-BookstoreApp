@@ -17,16 +17,24 @@
                    Margin="0,0,0,20"/>
 
                 <TextBlock Text="ISBN"/>
-                <TextBox x:Name="IsbnTextBox" Margin="0,5,0,10"/>
+                <TextBox x:Name="IsbnTextBox" 
+                         Margin="0,5,0,10"/>
 
                 <TextBlock Text="Titel"/>
-                <TextBox x:Name="TitleTextBox" Margin="0,5,0,10"/>
+                <TextBox x:Name="TitleTextBox" 
+                         Margin="0,5,0,10"/>
 
                 <TextBlock Text="Språk"/>
-                <TextBox x:Name="LanguageTextBox" Margin="0,5,0,10"/>
+                <TextBox x:Name="LanguageTextBox" 
+                         Margin="0,5,0,10"/>
 
                 <TextBlock Text="Pris"/>
-                <TextBox x:Name="PriceTextBox" Margin="0,5,0,10"/>
+                <TextBox x:Name="PriceTextBox" 
+                         Margin="0,5,0,10"/>
+
+                <TextBlock Text="Antal sidor"/>
+                <TextBox x:Name="PagesTextBox" 
+                         Margin="0,5,0,10"/>
 
                 <TextBlock Text="Utgivningsdatum"/>
                 <DatePicker x:Name="PublicationDatePicker"

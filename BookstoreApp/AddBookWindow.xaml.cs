@@ -72,6 +72,13 @@ namespace BookstoreApp
             string titel = TitleTextBox.Text;
             string språk = LanguageTextBox.Text;
             string prisText = PriceTextBox.Text;
+            string antalSidorText = PagesTextBox.Text;
+
+            if (!int.TryParse(antalSidorText, out int antalSidor) || antalSidor <= 0)
+            {
+                MessageBox.Show("Ange ett giltigt antal sidor.");
+                return;
+            }
 
 
             if (!decimal.TryParse(prisText, out decimal pris))
@@ -106,6 +113,7 @@ namespace BookstoreApp
                 Titel = titel,
                 Språk = språk,
                 Pris = pris,
+                AntalSidor = antalSidor,
                 Utgivningsdatum = utgivningsdatum,
                 KategoriId = valdKategori.Id,
                 FörlagId = valtFörlag.Id
@@ -122,9 +130,6 @@ namespace BookstoreApp
                 await context.SaveChangesAsync();
 
                 MessageBox.Show("Boken har sparats!");
-
-
-
 
 
         }

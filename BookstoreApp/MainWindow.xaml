@@ -50,6 +50,12 @@
                     Margin="10,0,0,0"
                     Click="EditBookButton_Click"/>
 
+            <Button Content="Ta bort bok"
+                    Width="120"
+                    Height="35"
+                    Margin="10,0,0,0"
+                    Click="DeleteBookButton_Click"/>
+
             <Button Content="Hantera författare"
                     Width="150"
                     Height="35"
