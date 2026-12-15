@@ -8,59 +8,44 @@
         Title="Bokhandel - Hantera böcker" Height="600" Width="1000">
     <Grid Margin="20">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+        
+        
+        <Menu Grid.Row="0">
+            <MenuItem Header="Böcker">
+                <MenuItem Header="Visa böcker"
+                  Click="LoadBooksButton_Click"/>
+                <MenuItem Header="Lägg till bok"
+                  Click="AddBookButton_Click"/>
+                <MenuItem Header="Redigera bok"
+                  Click="EditBookButton_Click"/>
+                <MenuItem Header="Ta bort bok"
+                  Click="DeleteBookButton_Click"/>
+            </MenuItem>
 
-        <TextBlock Grid.Row="0"
+            <MenuItem Header="Författare"
+              Click="OpenAuthorsButton_Click"/>
+
+            <MenuItem Header="Lager"
+              Click="OpenStockButton_Click"/>
+        </Menu>
+
+        <TextBlock Grid.Row="1"
                Text="Bokhandel"
                FontSize="28"
                FontWeight="Bold"
                Margin="0,0,0,20"/>
 
-     
-        <DataGrid Grid.Row="1"
+
+        <DataGrid Grid.Row="2"
                   x:Name="BooksDataGrid"
                   AutoGenerateColumns="True"
                   IsReadOnly="True"
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
                   SelectedValuePath="Isbn13"/>
-
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right"
-                    Margin="0,15,0,0">
-
-            <Button Content="Visa böcker"
-                    Width="120"
-                    Height="35"
-                    Click="LoadBooksButton_Click"/>
-
-            <Button Content="Lägg till bok"
-                    Width="120"
-                    Height="35"
-                    Margin="10,0,0,0"
-                    Click="AddBookButton_Click"/>
-
-            <Button Content="Redigera bok"
-                    Width="120"
-                    Height="35"
-                    Margin="10,0,0,0"
-                    Click="EditBookButton_Click"/>
-
-            <Button Content="Ta bort bok"
-                    Width="120"
-                    Height="35"
-                    Margin="10,0,0,0"
-                    Click="DeleteBookButton_Click"/>
-
-            <Button Content="Hantera författare"
-                    Width="150"
-                    Height="35"
-                    Margin="10,0,0,0"
-                    Click="OpenAuthorsButton_Click"/>
-        </StackPanel>
     </Grid>
 </Window>

@@ -122,6 +122,12 @@ namespace BookstoreApp
             var window = new AuthorsWindow();
             window.ShowDialog();
         }
+
+        private void OpenStockButton_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new StockWindow();
+            window.ShowDialog();
+        }
     }
 
 }
