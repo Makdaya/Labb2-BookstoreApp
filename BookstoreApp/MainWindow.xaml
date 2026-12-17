@@ -6,38 +6,75 @@
         xmlns:local="clr-namespace:BookstoreApp"
         mc:Ignorable="d"
         Title="Bokhandel - Hantera böcker" Height="600" Width="1000">
+    
     <Grid Margin="20">
         <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-        
-        
-        <Menu Grid.Row="0">
-            <MenuItem Header="Böcker">
-                <MenuItem Header="Visa böcker"
-                  Click="LoadBooksButton_Click"/>
-                <MenuItem Header="Lägg till bok"
-                  Click="AddBookButton_Click"/>
-                <MenuItem Header="Redigera bok"
-                  Click="EditBookButton_Click"/>
-                <MenuItem Header="Ta bort bok"
-                  Click="DeleteBookButton_Click"/>
-            </MenuItem>
+
+
+        <Menu Grid.Row="0"
+              Background="DarkSlateBlue"
+              Foreground="White"
+              Padding="10">
+
+            <MenuItem Header="Visa Böcker"
+                      Foreground="White"
+                      Click="LoadBooksButton_Click"/>
 
             <MenuItem Header="Författare"
-              Click="OpenAuthorsButton_Click"/>
+                      Foreground="White"
+                      Click="OpenAuthorsButton_Click"/>
 
             <MenuItem Header="Lager"
-              Click="OpenStockButton_Click"/>
+                      Foreground="White"
+                      Click="OpenStockButton_Click"/>
+
         </Menu>
 
-        <TextBlock Grid.Row="1"
-               Text="Bokhandel"
-               FontSize="28"
-               FontWeight="Bold"
-               Margin="0,0,0,20"/>
+        <StackPanel Grid.Row="1" 
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="Bokhandel"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="DarkBlue" />
+
+            <TextBlock Text="Hantera böcker, författare och lager"
+                       FontSize="14"
+                       Foreground="SlateGray"
+                       Margin="0,5,0,20"/>
+
+            <WrapPanel>
+
+                <Button Content="+ Lägg till bok"
+                        Click="AddBookButton_Click"
+                        Background="DarkSlateBlue"
+                        Foreground="White"
+                        Padding="15,9"
+                        Margin="0,0,10,0"
+                        BorderThickness="0"/>
+
+                <Button Content="Redigera vald bok"
+                        Click="EditBookButton_Click"
+                        Background="LightBlue"
+                        Foreground="DarkBlue"
+                        Padding="15,9"
+                        Margin="0,0,10,0"
+                        BorderThickness="0"/>
+
+                <Button Content="Ta bort vald bok"
+                        Click="DeleteBookButton_Click"
+                        Background="MistyRose"
+                        Foreground="DarkRed"
+                        Padding="15,9"
+                        BorderThickness="0"/>
+
+            </WrapPanel>
+
+        </StackPanel>
 
 
         <DataGrid Grid.Row="2"
@@ -46,6 +83,11 @@
                   IsReadOnly="True"
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
-                  SelectedValuePath="Isbn13"/>
+                  SelectedValuePath="Isbn13"
+                  Background="White"
+                  RowHeight="40"
+                  ColumnHeaderHeight="40"
+                  AlternatingRowBackground="AliceBlue"
+                  GridLinesVisibility="Horizontal"/>
     </Grid>
 </Window>
