@@ -88,6 +88,6 @@
                   RowHeight="40"
                   ColumnHeaderHeight="40"
                   AlternatingRowBackground="AliceBlue"
-                  GridLinesVisibility="Horizontal"/>
+                  GridLinesVisibility="All"/>
     </Grid>
 </Window>

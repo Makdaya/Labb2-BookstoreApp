@@ -7,14 +7,16 @@
         mc:Ignorable="d"
         Title="Lägg till bok" Height="600" Width="500">
     
-    <Grid Margin="20">
+    <Grid Margin="20"
+          Background="WhiteSmoke">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
 
             <StackPanel>
                 <TextBlock Text="Registrera en ny bok"
-                   FontSize="24"
-                   FontWeight="Bold"
-                   Margin="0,0,0,20"/>
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="DarkSlateBlue"
+                           Margin="0,0,0,20"/>
 
                 <TextBlock Text="ISBN"/>
                 <TextBox x:Name="IsbnTextBox" 
@@ -81,11 +83,13 @@
                 </ScrollViewer>
 
                 <Button Content="Spara boken"
-                    Width="120"
-                    Height="35"
-                    Margin="0,15,0,0"
-                    HorizontalAlignment="Right"
-                    Click="SaveBookButton_Click"/>
+                        Width="130"
+                        Height="40"
+                        Margin="0,15,0,0"
+                        HorizontalAlignment="Right"
+                        Background="DarkSlateBlue"
+                        Foreground="White"                 
+                        Click="SaveBookButton_Click"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>
